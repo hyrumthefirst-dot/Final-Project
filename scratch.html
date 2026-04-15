@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Scratch Page | Hyrum Santos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1 id="top">Hyrum Santos</h1>
+        <p>Scratch Page — experiments, demos, and little projects</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="scratch.html">Scratch Page</a>
+        <a href="app.html">App</a>
+    </nav>
+
+    <div class="container">
+        <div class="box">
+            <h2>About This Page</h2>
+            <p>This page shows my HTML and CSS skills with custom styling, embedded media, and a live Tableau visualization.</p>
+            <a class="small-link" href="#bottom">Go to bottom</a>
+        </div>
+
+        <div class="box">
+            <h2>My Interests</h2>
+            <ol>
+                <li>Sports
+                    <ul>
+                        <li>Soccer</li>
+                        <li>Surfing</li>
+                        <li>Running</li>
+                    </ul>
+                </li>
+                <li>Finance
+                    <ul>
+                        <li>Private banking</li>
+                        <li>Investing</li>
+                        <li>Markets</li>
+                    </ul>
+                </li>
+                <li>Travel</li>
+            </ol>
+        </div>
+
+        <div class="box">
+            <h2>Surfing Clip & Newport Beach</h2>
+
+            <div class="media">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Newport Beach skyline and surf">
+                </div>
+
+                <div class="video-wrap">
+                    <h3>Jamie O'Brien Surfing</h3>
+
+                    <div id="videoPlaceholder" class="video-placeholder" role="button" tabindex="0" aria-label="Play Jamie O'Brien video">
+                        <div class="play-btn">▶</div>
+                        <div id="videoLoader" class="video-loader" style="display:none">Loading video…</div>
+                    </div>
+
+                    <iframe id="ytplayer" src="" title="Jamie O'Brien surf video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:none"></iframe>
+
+                    <div class="loader">
+                        <input id="yturl" type="text" value="https://youtu.be/D376MIK7US8">
+                        <button id="loadBtn">Load Video</button>
+                        <a id="openYT" class="note" href="https://youtu.be/D376MIK7US8" target="_blank" rel="noopener">Open on YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <blockquote class="quote">“You can’t stop the waves, but you can learn to surf.” — Jon Kabat-Zinn</blockquote>
+        </div>
+
+        <div class="box">
+            <h2>Live Tableau Graph</h2>
+
+            <div class='tableauPlaceholder' id='viz1776218136766' style='position: relative'>
+                <noscript>
+                    <a href='#'>
+                        <img alt='Masters' src='https://public.tableau.com/static/images/Th/TheMastersChampions/Masters/1_rss.png' style='border: none' />
+                    </a>
+                </noscript>
+
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https://public.tableau.com/' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='name' value='TheMastersChampions/Masters' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                </object>
+            </div>
+        </div>
+
+        <div class="box">
+            <h2>More Navigation</h2>
+            <p>This page is part of the same site as the homepage and resume.</p>
+            <a href="index.html">Back to Home</a><br>
+            <a href="resume.html">Go to Resume</a><br>
+            <a href="app.html">Go to My App</a>
+        </div>
+
+        <div class="box">
+            <p id="bottom">You made it to the bottom.</p>
+            <a class="small-link" href="#top">Back to top</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Hyrum Santos</p>
+    </footer>
+
+    <script>
+        function extractVideoID(url) {
+            if (!url) return '';
+            var m = url.match(/[?&]v=([^&]+)/);
+            if (m && m[1]) return m[1];
+            m = url.match(/youtu\.be\/([^?&]+)/);
+            if (m && m[1]) return m[1];
+            if (/^[A-Za-z0-9_-]{11}$/.test(url)) return url;
+            return '';
+        }
+
+        var defaultId = 'D376MIK7US8';
+
+        function setPlaceholderThumb(id) {
+            var ph = document.getElementById('videoPlaceholder');
+            var primary = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+            var fallback = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+            var tester = new Image();
+            tester.onload = function() { ph.style.backgroundImage = 'url("' + primary + '")'; };
+            tester.onerror = function() { ph.style.backgroundImage = 'url("' + fallback + '")'; };
+            tester.src = primary;
+            document.getElementById('openYT').href = 'https://youtu.be/' + id;
+        }
+
+        function loadPlayer(id, autoplay) {
+            var iframe = document.getElementById('ytplayer');
+            var loader = document.getElementById('videoLoader');
+            var src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1';
+            if (autoplay) src += '&autoplay=1';
+            loader.style.display = 'flex';
+            iframe.style.display = 'none';
+            iframe.onload = function() { loader.style.display = 'none'; iframe.style.display = 'block'; };
+            iframe.src = src;
+            document.getElementById('videoPlaceholder').style.display = 'none';
+        }
+
+        setPlaceholderThumb(defaultId);
+
+        var videoPh = document.getElementById('videoPlaceholder');
+        videoPh.addEventListener('click', function() { loadPlayer(defaultId, true); });
+        videoPh.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); loadPlayer(defaultId, true); } });
+
+        document.getElementById('loadBtn').addEventListener('click', function() {
+            var url = document.getElementById('yturl').value.trim();
+            var id = extractVideoID(url);
+            if (!id) {
+                alert('Could not detect a valid YouTube video id. Paste a full URL or the 11-character id.');
+                return;
+            }
+            setPlaceholderThumb(id);
+            loadPlayer(id, true);
+        });
+
+        var divElement = document.getElementById('viz1776218136766');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '100%';
+        vizElement.style.height = '480px';
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+
+</body>
+</html>
